@@ -13,7 +13,7 @@ from flext_core.lazy import install_lazy_exports
 
 if TYPE_CHECKING:
     from flext_oracle_wms import e
-    from flext_tests import api, td, tf, tk, tm
+    from flext_tests import api, d, h, r, td, tf, tk, tm, x
 
     from flext_target_oracle_wms import (
         FlextTargetOracleWmsCli,
@@ -27,13 +27,9 @@ if TYPE_CHECKING:
         FlextTargetOracleWmsUtilities,
         FlextTargetOracleWmsVersion,
         config,
-        d,
-        h,
         main,
-        r,
         settings,
         target_oracle_wms,
-        x,
     )
     from tests.base import TestsFlextTargetOracleWmsServiceBase, s
     from tests.constants import TestsFlextTargetOracleWmsConstants, c
@@ -108,13 +104,13 @@ install_lazy_exports(
         "api": "flext_tests",
         "c": ".constants",
         "config": "flext_target_oracle_wms",
-        "d": "flext_target_oracle_wms",
+        "d": "flext_tests",
         "e": "flext_oracle_wms",
-        "h": "flext_target_oracle_wms",
+        "h": "flext_tests",
         "m": ".models",
         "main": "flext_target_oracle_wms",
         "p": ".protocols",
-        "r": "flext_target_oracle_wms",
+        "r": "flext_tests",
         "s": ".base",
         "settings": "flext_target_oracle_wms",
         "t": ".typings",
@@ -124,7 +120,7 @@ install_lazy_exports(
         "tk": "flext_tests",
         "tm": "flext_tests",
         "u": ".utilities",
-        "x": "flext_target_oracle_wms",
+        "x": "flext_tests",
     },
     public_exports=__all__,
 )
