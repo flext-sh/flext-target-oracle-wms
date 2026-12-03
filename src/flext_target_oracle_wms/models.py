@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Domain models for target Oracle WMS.
 
 Inherits from the canonical Meltano models facade and m.

@@ -1,4 +1,4 @@
-# AUTO-GENERATED FILE — Regenerate with: make gen
+# AUTO-GENERATED FILE — Regenerate with: make check
 """Utility helpers for target Oracle WMS operations.
 
 Facade composing helpers from _utilities/ submodules into u.TargetOracleWms.* namespace.
