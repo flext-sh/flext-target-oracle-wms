@@ -11,6 +11,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+from flext_core import SettingsConfigDict
+
 from typing import Annotated
 
 from flext_meltano import FlextMeltanoSettings, m
@@ -19,7 +21,7 @@ from flext_meltano import FlextMeltanoSettings, m
 class FlextTargetOracleWmsSettings(FlextMeltanoSettings):
     """Runtime configuration for target Oracle WMS (fields inherited from base)."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_TARGET_ORACLE_WMS_",
         extra="ignore",
     )
