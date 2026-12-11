@@ -14,12 +14,13 @@ from __future__ import annotations
 from typing import Annotated
 
 from flext_meltano import FlextMeltanoSettings, m
+from pydantic_settings import SettingsConfigDict
 
 
 class FlextTargetOracleWmsSettings(FlextMeltanoSettings):
     """Runtime configuration for target Oracle WMS (fields inherited from base)."""
 
-    model_config = m.SettingsConfigDict(
+    model_config = SettingsConfigDict(
         env_prefix="FLEXT_TARGET_ORACLE_WMS_",
         extra="ignore",
     )
