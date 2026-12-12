@@ -23,24 +23,15 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleWmsServiceRuntime": ".service_runtime",
+    "FlextTargetOracleWmsUtilitiesClient": ".client",
+    "FlextTargetOracleWmsUtilitiesHelpers": ".helpers",
+}
+__all__ = (
     "FlextTargetOracleWmsServiceRuntime",
     "FlextTargetOracleWmsUtilitiesClient",
     "FlextTargetOracleWmsUtilitiesHelpers",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetOracleWmsServiceRuntime": ".service_runtime",
-        "FlextTargetOracleWmsUtilitiesClient": ".client",
-        "FlextTargetOracleWmsUtilitiesHelpers": ".helpers",
-    },
-    public_exports=__all__,
-    deferred_members=(
-        "FlextTargetOracleWmsServiceRuntime",
-        "FlextTargetOracleWmsUtilitiesClient",
-        "FlextTargetOracleWmsUtilitiesHelpers",
-    ),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

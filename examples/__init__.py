@@ -49,7 +49,36 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "ExamplesFlextTargetOracleWmsConstants": ".constants",
+    "ExamplesFlextTargetOracleWmsModels": ".models",
+    "ExamplesFlextTargetOracleWmsProtocols": ".protocols",
+    "ExamplesFlextTargetOracleWmsTypes": ".typings",
+    "ExamplesFlextTargetOracleWmsUtilities": ".utilities",
+    "FlextTargetOracleWmsExampleAdvancedConfiguration": (
+        ".example_05_advanced_configuration"
+    ),
+    "FlextTargetOracleWmsExampleBasicUsage": ".example_01_basic_usage",
+    "FlextTargetOracleWmsExampleBatchProcessing": ".example_02_batch_processing",
+    "FlextTargetOracleWmsExampleErrorHandling": ".example_03_error_handling",
+    "FlextTargetOracleWmsExampleFactoryUsage": ".example_04_factory_usage",
+    "c": "flext_target_oracle_wms",
+    "config": "flext_target_oracle_wms",
+    "d": "flext_target_oracle_wms",
+    "e": "flext_oracle_wms",
+    "h": "flext_target_oracle_wms",
+    "m": "flext_target_oracle_wms",
+    "main": "flext_target_oracle_wms",
+    "p": "flext_target_oracle_wms",
+    "r": "flext_target_oracle_wms",
+    "s": "flext_meltano",
+    "settings": "flext_target_oracle_wms",
+    "t": "flext_target_oracle_wms",
+    "target_oracle_wms": "flext_target_oracle_wms",
+    "u": ".utilities",
+    "x": "flext_target_oracle_wms",
+}
+__all__ = (
     "ExamplesFlextTargetOracleWmsConstants",
     "ExamplesFlextTargetOracleWmsModels",
     "ExamplesFlextTargetOracleWmsProtocols",
@@ -77,37 +106,4 @@ __all__: tuple[str, ...] = (
     "x",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "ExamplesFlextTargetOracleWmsConstants": ".constants",
-        "ExamplesFlextTargetOracleWmsModels": ".models",
-        "ExamplesFlextTargetOracleWmsProtocols": ".protocols",
-        "ExamplesFlextTargetOracleWmsTypes": ".typings",
-        "ExamplesFlextTargetOracleWmsUtilities": ".utilities",
-        "FlextTargetOracleWmsExampleAdvancedConfiguration": (
-            ".example_05_advanced_configuration"
-        ),
-        "FlextTargetOracleWmsExampleBasicUsage": ".example_01_basic_usage",
-        "FlextTargetOracleWmsExampleBatchProcessing": ".example_02_batch_processing",
-        "FlextTargetOracleWmsExampleErrorHandling": ".example_03_error_handling",
-        "FlextTargetOracleWmsExampleFactoryUsage": ".example_04_factory_usage",
-        "c": "flext_target_oracle_wms",
-        "config": "flext_target_oracle_wms",
-        "d": "flext_target_oracle_wms",
-        "e": "flext_oracle_wms",
-        "h": "flext_target_oracle_wms",
-        "m": "flext_target_oracle_wms",
-        "main": "flext_target_oracle_wms",
-        "p": "flext_target_oracle_wms",
-        "r": "flext_target_oracle_wms",
-        "s": "flext_meltano",
-        "settings": "flext_target_oracle_wms",
-        "t": "flext_target_oracle_wms",
-        "target_oracle_wms": "flext_target_oracle_wms",
-        "u": ".utilities",
-        "x": "flext_target_oracle_wms",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

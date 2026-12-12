@@ -20,18 +20,10 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
-    "FlextTargetOracleWmsConstantsBase",
-    "FlextTargetOracleWmsConstantsValues",
-)
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleWmsConstantsBase": ".base",
+    "FlextTargetOracleWmsConstantsValues": ".values",
+}
+__all__ = ("FlextTargetOracleWmsConstantsBase", "FlextTargetOracleWmsConstantsValues")
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetOracleWmsConstantsBase": ".base",
-        "FlextTargetOracleWmsConstantsValues": ".values",
-    },
-    public_exports=__all__,
-    deferred_members=("FlextTargetOracleWmsConstantsValues",),
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)
