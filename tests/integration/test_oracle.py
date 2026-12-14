@@ -6,10 +6,12 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 from tests import c, tm, u
 
 
-@c.Tests.MARK.integration
+@flext_infra.FlextInfraTestRunner.nodes.mark.integration
 class TestsFlextTargetOracleWmsOracle:
     """Integration tests for full target lifecycle.
 

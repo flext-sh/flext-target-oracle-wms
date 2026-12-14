@@ -12,6 +12,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+import flext_infra
+
 from flext_target_oracle_wms import __version__
 from tests import FlextTargetOracleWmsCli, c, main, tm, u
 
@@ -49,7 +51,7 @@ class TestsFlextTargetOracleWmsOracleWmsCli:
     def test_execute_with_nonexistent_config_fails() -> None:
         """Test execute with nonexistent config fails."""
         cli = FlextTargetOracleWmsCli()
-        with u.Tests.raises(FileNotFoundError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(FileNotFoundError):
             cli.execute(message_lines=[], settings="/nonexistent/settings.json")
 
     @staticmethod
@@ -57,7 +59,7 @@ class TestsFlextTargetOracleWmsOracleWmsCli:
         """Test execute with non object config fails."""
         cli = FlextTargetOracleWmsCli()
         bad_path = u.Tests.write_config_file("[1, 2, 3]", tmp_path)
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             cli.execute(message_lines=[], settings=bad_path)
 
     @staticmethod
@@ -74,7 +76,7 @@ class TestsFlextTargetOracleWmsOracleWmsCli:
     @staticmethod
     def test_main_with_bad_config_raises() -> None:
         """Test main with bad config raises."""
-        with u.Tests.raises(FileNotFoundError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(FileNotFoundError):
             main(
                 argv=["target-oracle-wms", "--config", "/bad/path.json"],
                 message_lines=[],
