@@ -33,5 +33,4 @@ install_lazy_exports(
         "FlextTargetOracleWmsConstantsValues": ".values",
     },
     public_exports=__all__,
-    deferred_members=("FlextTargetOracleWmsConstantsValues",),
 )

@@ -43,10 +43,4 @@ install_lazy_exports(
         "FlextTargetOracleWmsProtocolsTarget": ".target",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextTargetOracleWmsProtocolsAuth",
-        "FlextTargetOracleWmsProtocolsConfig",
-        "FlextTargetOracleWmsProtocolsSinger",
-        "FlextTargetOracleWmsProtocolsTarget",
-    ),
 )
