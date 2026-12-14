@@ -9,6 +9,7 @@ from __future__ import annotations
 from pathlib import Path
 from typing import override
 
+import flext_meltano
 from flext_meltano import u
 
 from flext_target_oracle_wms import c, m, p, t
@@ -18,12 +19,12 @@ from flext_target_oracle_wms._utilities import FlextTargetOracleWmsUtilitiesClie
 class FlextTargetOracleWmsServiceRuntime:
     """Service-runtime adapters used by the target-oracle-wms facade."""
 
-    class SingerTarget(m.Meltano.SingerTargetBase):
+    class SingerTarget(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
         """Minimal Singer target used by the service facade."""
 
         name = c.TargetOracleWms.TARGET_NAME
 
-    class Sink(m.Meltano.SingerSinkBase):
+    class Sink(flext_meltano.FlextMeltanoSingerSdk.SingerSinkBase):
         """Singer sink adapter delegating records to the Oracle WMS runtime."""
 
         name = "target-oracle-wms-sink"
@@ -33,7 +34,7 @@ class FlextTargetOracleWmsServiceRuntime:
         def create(
             cls,
             runtime_target: FlextTargetOracleWmsUtilitiesClient.Target,
-            target: m.Meltano.SingerTargetBase,
+            target: flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase,
             stream_name: str,
             schema: t.JsonDict,
         ) -> FlextTargetOracleWmsServiceRuntime.Sink:
