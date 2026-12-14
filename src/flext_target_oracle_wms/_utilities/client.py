@@ -237,8 +237,8 @@ class FlextTargetOracleWmsUtilitiesClient:
                 self._schemas[typed_schema.stream] = typed_schema
             return init_result
 
+        @staticmethod
         def handle_state_message(
-            self,
             message: p.Meltano.SingerStateMessage,
         ) -> p.Result[bool]:
             """Handle one STATE message.
