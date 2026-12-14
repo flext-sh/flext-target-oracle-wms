@@ -535,8 +535,8 @@ dependencies = [
 
 [[package]]
 name = "flext-infra"
-version = "0.12.3"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#432ddd9fdbcbacc60af67834ec22e75cef734079" }
+version = "0.12.5"
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#ba988fe84fc84b8a12ea7c7e2eb7c8f119f4e172" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -2301,7 +2301,7 @@ name = "sqlalchemy"
 version = "2.0.58"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64'" },
+    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64' or (platform_machine == 'aarch64' and sys_platform == 'linux')" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/74/9a/8d798711d1e56fa5f51152c228c2e0a8f03c95f3d59c969dd720ed492b83/sqlalchemy-2.0.58.tar.gz", hash = "sha256:2acdcec9836b7c1514a9ad426e7731669a1186d96481a2e82c50bf2aebb49061", size = 10031998, upload-time = "2026-11-16T20:40:44.535Z" }
