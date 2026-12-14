@@ -148,7 +148,6 @@ class FlextTargetOracleWmsUtilitiesClient:
         _state_type: ClassVar[str] = "STATE"
         _schema_type: ClassVar[str] = "SCHEMA"
         _record_type: ClassVar[str] = "RECORD"
-        logger: ClassVar[p.Logger] = u.fetch_logger(__name__)
 
         def __init__(
             self,
@@ -252,7 +251,9 @@ class FlextTargetOracleWmsUtilitiesClient:
 
             """
             typed_state = m.Meltano.SingerStateMessage.model_validate(message)
-            self.logger.debug("Received state", state=str(typed_state.value))
+            u.fetch_logger(__name__).debug(
+                "Received state", state=str(typed_state.value)
+            )
             return r[bool].ok(value=True)
 
         def _dispatch_message(
