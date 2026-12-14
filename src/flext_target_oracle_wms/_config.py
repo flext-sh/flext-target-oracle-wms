@@ -12,7 +12,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import TYPE_CHECKING, Annotated
 
 from flext_meltano import FlextMeltanoConfig, m
 
@@ -34,10 +34,23 @@ class FlextTargetOracleWmsConfig(FlextMeltanoConfig):
     ] = m.Meltano.MeltanoNamespace()
 
 
-config: FlextTargetOracleWmsConfig = FlextTargetOracleWmsConfig.fetch_global()
-"""Pre-instantiated frozen config singleton.
+if TYPE_CHECKING:
+    config: FlextTargetOracleWmsConfig
 
-Exposed as ``from flext_target_oracle_wms import config``.
-"""
+
+def __getattr__(name: str) -> FlextTargetOracleWmsConfig:
+    """Resolve the config singleton only when it is read.
+
+    Returns:
+        The validated process-wide singleton.
+
+    Raises:
+        AttributeError: For any other name.
+
+    """
+    if name == "config":
+        return FlextTargetOracleWmsConfig.fetch_global()
+    raise AttributeError(name)
+
 
 __all__: list[str] = ["FlextTargetOracleWmsConfig", "config"]
