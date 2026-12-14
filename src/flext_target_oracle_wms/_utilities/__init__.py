@@ -38,9 +38,4 @@ install_lazy_exports(
         "FlextTargetOracleWmsUtilitiesHelpers": ".helpers",
     },
     public_exports=__all__,
-    deferred_members=(
-        "FlextTargetOracleWmsServiceRuntime",
-        "FlextTargetOracleWmsUtilitiesClient",
-        "FlextTargetOracleWmsUtilitiesHelpers",
-    ),
 )

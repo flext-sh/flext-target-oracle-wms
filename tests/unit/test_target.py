@@ -6,6 +6,8 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
+import flext_infra
+
 from tests import c, m, tm, u
 
 
@@ -25,7 +27,7 @@ class TestsFlextTargetOracleWmsTarget:
     @staticmethod
     def test_init_with_invalid_config_raises() -> None:
         """Test init with invalid config raises."""
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             u.TargetOracleWms.Target({"bad": "settings"})
 
     @staticmethod
@@ -33,7 +35,7 @@ class TestsFlextTargetOracleWmsTarget:
         # load_method is typed as the LoadMethods.Method enum, so an unknown value
         # is rejected at construction (data-shape validation lives in the model).
         """Test invalid load method rejected."""
-        with u.Tests.raises(c.ValidationError):
+        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
             m.TargetOracleWms.WmsTargetConfig.model_validate({
                 **u.Tests.valid_config(),
                 "load_method": "BOGUS",
