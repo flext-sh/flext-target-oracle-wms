@@ -11,7 +11,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Annotated
+from typing import Annotated
 
 from flext_meltano import FlextMeltanoSettings, m
 from pydantic_settings import SettingsConfigDict
@@ -37,8 +37,8 @@ class FlextTargetOracleWmsSettings(FlextMeltanoSettings):
     ] = _TargetOracleWms()
 
 
-if TYPE_CHECKING:
-    settings: FlextTargetOracleWmsSettings
+settings: FlextTargetOracleWmsSettings
+"""The process-wide validated settings singleton; resolved on first read."""
 
 
 def __getattr__(name: str) -> FlextTargetOracleWmsSettings:

@@ -19,18 +19,17 @@
   Typed
 - Project class: `integration`
 - Keywords: `data-loading`, `enterprise`, `etl`, `flext`, `singer`, `target`, `typed`
-- Main facades: `FlextTargetOracleWmsCli`, `FlextTargetOracleWmsConfig`,
-  `FlextTargetOracleWmsConstants`, `FlextTargetOracleWmsModels`,
-  `FlextTargetOracleWmsProtocols`, `FlextTargetOracleWmsService`,
-  `FlextTargetOracleWmsSettings`, `FlextTargetOracleWmsTypes` (+2 more)
-- Alias exports: `c`, `d`, `e`, `h`, `m`, `p`, `r`, `s`, `t`, `u`, `x`
-- Public symbol exports: `FlextTargetOracleWmsCli`, `FlextTargetOracleWmsConfig`,
-  `FlextTargetOracleWmsConstants`, `FlextTargetOracleWmsModels`,
-  `FlextTargetOracleWmsProtocols`, `FlextTargetOracleWmsService`,
-  `FlextTargetOracleWmsSettings`, `FlextTargetOracleWmsTypes`,
-  `FlextTargetOracleWmsUtilities`, `FlextTargetOracleWmsVersion` (+4 more)
+- Main facades: `FlextTargetOracleWmsVersion`, `FlextTargetOracleWmsConfig`,
+  `FlextTargetOracleWmsSettings`, `FlextTargetOracleWmsService`,
+  `FlextTargetOracleWmsCli`, `FlextTargetOracleWmsConstants`,
+  `FlextTargetOracleWmsModels`, `FlextTargetOracleWmsProtocols` (+3 more)
+- Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `s`, `x`, `e`
+- Public symbol exports: `FlextTargetOracleWmsVersion`, `FlextTargetOracleWmsConfig`,
+  `config`, `FlextTargetOracleWmsSettings`, `settings`, `FlextTargetOracleWmsService`,
+  `target_oracle_wms`, `FlextTargetOracleWmsCli`, `main`,
+  `FlextTargetOracleWmsConstants` (+5 more)
 - Exported module shortcuts: *none*
-- Generated module pages: `7`
+- Generated module pages: `8`
 
 ## Next Pages
 
