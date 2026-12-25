@@ -6,14 +6,16 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import sys
-from collections.abc import MutableMapping, Sequence
-from typing import ClassVar
+from collections.abc import MutableMapping
+from typing import TYPE_CHECKING
 
 from flext_meltano import e, r, u
 
-from flext_target_oracle_wms import c, m, p, t
+from flext_target_oracle_wms import c, m, p
 from flext_target_oracle_wms._utilities import FlextTargetOracleWmsUtilitiesHelpers
+
+if TYPE_CHECKING:
+    from flext_target_oracle_wms import t
 
 
 class FlextTargetOracleWmsUtilitiesClient:
@@ -139,15 +141,12 @@ class FlextTargetOracleWmsUtilitiesClient:
             return self.data_transformer.transform_record(typed_record, schema_message)
 
     class Target:
-        """Singer target runtime with schema/record/state handlers.
+        """Schema and record handlers of one stream; the base owns the protocol.
 
         Accessible as u.TargetOracleWms.Target.
         """
 
         name = c.TargetOracleWms.TARGET_NAME
-        _state_type: ClassVar[str] = "STATE"
-        _schema_type: ClassVar[str] = "SCHEMA"
-        _record_type: ClassVar[str] = "RECORD"
 
         def __init__(
             self,
@@ -178,21 +177,14 @@ class FlextTargetOracleWmsUtilitiesClient:
             )
             self._schemas: MutableMapping[str, m.Meltano.SingerSchemaMessage] = {}
 
-        @staticmethod
-        def cleanup() -> p.Result[bool]:
-            """Release target runtime resources.
-
-            Returns:
-                The resulting ``p.Result[bool]``.
-
-            """
-            return r[bool].ok(value=True)
-
         def handle_record_message(
             self,
             message: p.Meltano.SingerRecordMessage,
         ) -> p.Result[bool]:
-            """Handle one RECORD message.
+            """Transform one record, then refuse it: this target has no store yet.
+
+            Accepting it would move the saved position past a record that exists
+            nowhere, and no later run would send it again (ADR-006).
 
             Args:
                 message: Singer RECORD message carrying the record to load.
@@ -213,7 +205,9 @@ class FlextTargetOracleWmsUtilitiesClient:
             )
             if process_result.failure:
                 return r[bool].from_failure(process_result)
-            return r[bool].ok(value=True)
+            return r[bool].fail(
+                f"target-oracle-wms has no store; it refused a {message.stream} record"
+            )
 
         def handle_schema_message(
             self,
@@ -236,102 +230,6 @@ class FlextTargetOracleWmsUtilitiesClient:
             if init_result.success:
                 self._schemas[typed_schema.stream] = typed_schema
             return init_result
-
-        @staticmethod
-        def handle_state_message(
-            message: p.Meltano.SingerStateMessage,
-        ) -> p.Result[bool]:
-            """Handle one STATE message.
-
-            Args:
-                message: Singer STATE message carrying the bookmark value.
-
-            Returns:
-                The resulting ``p.Result[bool]``.
-
-            """
-            typed_state = m.Meltano.SingerStateMessage.model_validate(message)
-            u.fetch_logger(__name__).debug(
-                "Received state", state=str(typed_state.value)
-            )
-            return r[bool].ok(value=True)
-
-        def _dispatch_message(
-            self,
-            message_type: str,
-            message: t.JsonMapping,
-        ) -> p.Result[bool]:
-            """Dispatch a single Singer message to the appropriate handler.
-
-            Args:
-                message_type: Singer message type discriminator.
-                message: Raw Singer message mapping to dispatch.
-
-            Returns:
-                The resulting ``p.Result[bool]``.
-
-            """
-            match message_type:
-                case message_type if message_type == self._schema_type:
-                    return self.handle_schema_message(
-                        m.Meltano.SingerSchemaMessage.model_validate(message),
-                    )
-                case message_type if message_type == self._record_type:
-                    return self.handle_record_message(
-                        m.Meltano.SingerRecordMessage.model_validate(message),
-                    )
-                case message_type if message_type == self._state_type:
-                    return self.handle_state_message(
-                        m.Meltano.SingerStateMessage.model_validate(message),
-                    )
-                case _:
-                    return r[bool].ok(value=True)
-
-        def process_lines(self, input_lines: Sequence[str]) -> p.Result[bool]:
-            """Parse and process Singer JSON lines.
-
-            Args:
-                input_lines: Raw Singer JSON lines, typically read from stdin.
-
-            Returns:
-                The resulting ``p.Result[bool]``.
-
-            """
-            for raw_line in input_lines:
-                line = raw_line.strip()
-                if not line:
-                    continue
-                try:
-                    message = u.json_mapping_adapter().validate_json(line)
-                except c.ValidationError as exc:
-                    return r[bool].fail(f"Invalid JSON message: {exc}", exception=exc)
-                message_type = str(message.get("type", ""))
-                try:
-                    dispatch_result = self._dispatch_message(message_type, message)
-                except c.ValidationError as exc:
-                    return r[bool].fail(f"Invalid Singer message: {exc}", exception=exc)
-                if dispatch_result.failure:
-                    return dispatch_result
-            return r[bool].ok(value=True)
-
-        def run(self) -> p.Result[bool]:
-            """Run target processing loop using stdin.
-
-            Returns:
-                The resulting ``p.Result[bool]``.
-
-            """
-            return self.process_lines(list(sys.stdin))
-
-        @staticmethod
-        def setup() -> p.Result[bool]:
-            """Prepare target runtime state.
-
-            Returns:
-                The resulting ``p.Result[bool]``.
-
-            """
-            return r[bool].ok(value=True)
 
 
 __all__: list[str] = ["FlextTargetOracleWmsUtilitiesClient"]

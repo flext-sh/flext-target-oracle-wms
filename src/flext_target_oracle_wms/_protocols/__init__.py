@@ -26,21 +26,17 @@ if TYPE_CHECKING:
     )
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleWmsProtocolsAuth": ".auth",
+    "FlextTargetOracleWmsProtocolsConfig": ".config",
+    "FlextTargetOracleWmsProtocolsSinger": ".singer",
+    "FlextTargetOracleWmsProtocolsTarget": ".target",
+}
+__all__ = (
     "FlextTargetOracleWmsProtocolsAuth",
     "FlextTargetOracleWmsProtocolsConfig",
     "FlextTargetOracleWmsProtocolsSinger",
     "FlextTargetOracleWmsProtocolsTarget",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetOracleWmsProtocolsAuth": ".auth",
-        "FlextTargetOracleWmsProtocolsConfig": ".config",
-        "FlextTargetOracleWmsProtocolsSinger": ".singer",
-        "FlextTargetOracleWmsProtocolsTarget": ".target",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

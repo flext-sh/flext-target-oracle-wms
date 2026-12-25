@@ -6,7 +6,6 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from flext_target_oracle_wms import FlextTargetOracleWmsCli
 from tests import c, m, p, tm, u
 
 
@@ -82,13 +81,6 @@ class TestsFlextTargetOracleWmsQuality:
     def test_target_name() -> None:
         """Test target name."""
         tm.that(u.TargetOracleWms.Target.name, eq=c.TargetOracleWms.TARGET_NAME)
-
-    @staticmethod
-    def test_cli_defaults() -> None:
-        """Test cli defaults."""
-        cli = FlextTargetOracleWmsCli()
-        tm.that(cli.name, eq=c.TargetOracleWms.TARGET_NAME)
-        tm.that(cli.version, truth=True)
 
     @staticmethod
     def test_catalog_manager_instantiates() -> None:

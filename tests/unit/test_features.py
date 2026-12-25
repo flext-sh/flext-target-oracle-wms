@@ -15,7 +15,7 @@ from tests import c, tm, u
 class TestsFlextTargetOracleWmsFeatures:
     """Verify core target features.
 
-    Feature coverage: init, lifecycle, type conversion, record transformation.
+    Feature coverage: init, type conversion, record transformation.
     """
 
     @staticmethod
@@ -23,19 +23,6 @@ class TestsFlextTargetOracleWmsFeatures:
         """Test target initialization."""
         target = u.TargetOracleWms.Target(u.Tests.valid_config())
         tm.that(target.name, eq=c.TargetOracleWms.TARGET_NAME)
-
-    @staticmethod
-    def test_target_setup_cleanup_lifecycle() -> None:
-        """Test target setup cleanup lifecycle."""
-        target = u.TargetOracleWms.Target(u.Tests.valid_config())
-        tm.ok(target.setup())
-        tm.ok(target.cleanup())
-
-    @staticmethod
-    def test_target_process_empty_lines() -> None:
-        """Test target process empty lines."""
-        target = u.TargetOracleWms.Target(u.Tests.valid_config())
-        tm.ok(target.process_lines([]))
 
     @staticmethod
     def test_type_converter_handles_all_types() -> None:

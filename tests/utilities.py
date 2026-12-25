@@ -87,7 +87,10 @@ class TestsFlextTargetOracleWmsUtilities(
             return m.Meltano.SingerSchemaMessage.model_validate({
                 "type": c.Meltano.SingerMessageType.SCHEMA,
                 c.ProcessingMode.STREAM: stream or c.Tests.DEFAULT_STREAM,
-                "schema": {"type": "object"},
+                "schema": {
+                    "type": "object",
+                    "properties": {"id": {"type": "string"}},
+                },
                 "key_properties": key_properties or ["id"],
             })
 
@@ -107,21 +110,6 @@ class TestsFlextTargetOracleWmsUtilities(
                 stream=stream or c.Tests.DEFAULT_STREAM,
                 record=record or {"id": c.ParserBooleanToken.ONE},
             )
-
-        @staticmethod
-        def state_msg(
-            value: t.JsonMapping | None = None,
-        ) -> p.Meltano.SingerStateMessage:
-            """Build a Singer STATE message; empty bookmarks when ``value`` is None.
-
-            Returns:
-                The resulting ``m.Meltano.SingerStateMessage``.
-
-            """
-            return m.Meltano.SingerStateMessage.model_validate({
-                "type": c.Meltano.SingerMessageType.STATE,
-                "value": dict(value) if value is not None else {"bookmarks": {}},
-            })
 
 
 u = TestsFlextTargetOracleWmsUtilities

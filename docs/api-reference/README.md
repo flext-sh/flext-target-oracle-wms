@@ -1,5 +1,7 @@
 # flext-target-oracle-wms API Reference
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Source of Truth](#source-of-truth)
@@ -7,8 +9,6 @@
 - [Surface Summary](#surface-summary)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 This section is generated from public exports and real docstrings.
 
@@ -29,7 +29,7 @@ This section is generated from public exports and real docstrings.
 
 - Primary facades: `FlextTargetOracleWmsVersion`, `FlextTargetOracleWmsConfig`,
   `FlextTargetOracleWmsSettings`, `FlextTargetOracleWmsService`,
-  `FlextTargetOracleWmsCli`, `FlextTargetOracleWmsConstants` (+5 more)
+  `FlextTargetOracleWmsConstants`, `FlextTargetOracleWmsModels` (+4 more)
 - Generated module pages: `8`
 
 Back to [project docs](../index.md).

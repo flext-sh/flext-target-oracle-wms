@@ -32,7 +32,7 @@ if TYPE_CHECKING:
         FlextTargetOracleWmsService,
         target_oracle_wms,
     )
-    from flext_target_oracle_wms.cli import FlextTargetOracleWmsCli, main
+    from flext_target_oracle_wms.cli import main
     from flext_target_oracle_wms.constants import FlextTargetOracleWmsConstants, c
     from flext_target_oracle_wms.models import FlextTargetOracleWmsModels, m
     from flext_target_oracle_wms.protocols import FlextTargetOracleWmsProtocols, p
@@ -42,7 +42,6 @@ if TYPE_CHECKING:
 
 
 _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
-    "FlextTargetOracleWmsCli": ".cli",
     "FlextTargetOracleWmsConfig": "._config",
     "FlextTargetOracleWmsConstants": ".constants",
     "FlextTargetOracleWmsModels": ".models",
@@ -78,7 +77,6 @@ _LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
     "x": "flext_meltano",
 }
 __all__ = (
-    "FlextTargetOracleWmsCli",
     "FlextTargetOracleWmsConfig",
     "FlextTargetOracleWmsConstants",
     "FlextTargetOracleWmsModels",
