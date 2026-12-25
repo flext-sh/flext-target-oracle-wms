@@ -6,7 +6,7 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
 
 from tests import c, m, tm, u
 
@@ -114,7 +114,7 @@ class TestsFlextTargetOracleWmsCatalog:
             tm.ok(mgr.get_stream(name))
 
     @staticmethod
-    @flext_infra.FlextInfraTestRunner.nodes.mark.parametrize(
+    @FlextInfraTestRunner.nodes.mark.parametrize(
         "stream_name",
         ["simple", "with-dashes", "with_underscores", "CamelCase", "stream.dotted"],
     )

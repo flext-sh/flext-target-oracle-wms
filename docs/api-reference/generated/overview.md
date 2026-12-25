@@ -1,12 +1,12 @@
 # flext-target-oracle-wms API Overview
 
+<!-- @flext-generated: full -->
+
 <!-- TOC START -->
 
 - [Next Pages](#next-pages)
 
 <!-- TOC END -->
-
-<!-- AUTO-GENERATED — DO NOT EDIT MANUALLY -->
 
 - Package: `flext_target_oracle_wms`
 - Version: `0.12.0`
@@ -21,13 +21,13 @@
 - Keywords: `data-loading`, `enterprise`, `etl`, `flext`, `singer`, `target`, `typed`
 - Main facades: `FlextTargetOracleWmsVersion`, `FlextTargetOracleWmsConfig`,
   `FlextTargetOracleWmsSettings`, `FlextTargetOracleWmsService`,
-  `FlextTargetOracleWmsCli`, `FlextTargetOracleWmsConstants`,
-  `FlextTargetOracleWmsModels`, `FlextTargetOracleWmsProtocols` (+3 more)
+  `FlextTargetOracleWmsConstants`, `FlextTargetOracleWmsModels`,
+  `FlextTargetOracleWmsProtocols`, `FlextTargetOracleWmsSinger` (+2 more)
 - Alias exports: `c`, `m`, `p`, `t`, `u`, `d`, `h`, `r`, `s`, `x`, `e`
 - Public symbol exports: `FlextTargetOracleWmsVersion`, `FlextTargetOracleWmsConfig`,
   `config`, `FlextTargetOracleWmsSettings`, `settings`, `FlextTargetOracleWmsService`,
-  `target_oracle_wms`, `FlextTargetOracleWmsCli`, `main`,
-  `FlextTargetOracleWmsConstants` (+5 more)
+  `target_oracle_wms`, `main`, `FlextTargetOracleWmsConstants`,
+  `FlextTargetOracleWmsModels` (+4 more)
 - Exported module shortcuts: *none*
 - Generated module pages: `8`
 

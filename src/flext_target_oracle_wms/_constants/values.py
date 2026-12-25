@@ -16,8 +16,6 @@ class FlextTargetOracleWmsConstantsValues:
     """Scalar constants mixed into ``c.TargetOracleWms``."""
 
     TARGET_NAME: ClassVar[str] = "target-oracle-wms"
-    CLI_MIN_CONFIG_ARG_COUNT: ClassVar[int] = 3
-    CLI_PLACEHOLDER_BASE_URL: ClassVar[str] = "https://invalid.wms.ocs.oraclecloud.com"
 
     class OracleWms:
         """Oracle WMS runtime scalar defaults."""

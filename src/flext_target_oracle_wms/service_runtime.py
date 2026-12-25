@@ -8,8 +8,7 @@ from __future__ import annotations
 
 from typing import override
 
-import flext_meltano
-from flext_meltano import u
+from flext_meltano import FlextMeltanoSingerSdk, u
 
 from flext_target_oracle_wms import c, m, t
 from flext_target_oracle_wms._utilities import FlextTargetOracleWmsUtilitiesClient
@@ -18,12 +17,12 @@ from flext_target_oracle_wms._utilities import FlextTargetOracleWmsUtilitiesClie
 class FlextTargetOracleWmsSinger:
     """Native target classes loaded by the sink factory."""
 
-    class SingerTarget(flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase):
+    class SingerTarget(FlextMeltanoSingerSdk.SingerTargetBase):
         """Minimal Singer target used by the service facade."""
 
         name = c.TargetOracleWms.TARGET_NAME
 
-    class Sink(flext_meltano.FlextMeltanoSingerSdk.SingerSinkBase):
+    class Sink(FlextMeltanoSingerSdk.SingerSinkBase):
         """Singer sink adapter delegating records to the Oracle WMS runtime."""
 
         name = "target-oracle-wms-sink"
@@ -33,19 +32,19 @@ class FlextTargetOracleWmsSinger:
         def create(
             cls,
             runtime_target: FlextTargetOracleWmsUtilitiesClient.Target,
-            target: flext_meltano.FlextMeltanoSingerSdk.SingerTargetBase,
+            target: FlextMeltanoSingerSdk.SingerTargetBase,
             stream_name: str,
             schema: t.JsonDict,
+            key_properties: t.StrSequence,
         ) -> FlextTargetOracleWmsSinger.Sink:
             """Create an adapter sink and attach the Oracle WMS runtime target.
-
-            The WMS runtime declares no stream key properties.
 
             Args:
                 runtime_target: Oracle WMS runtime target receiving records.
                 target: Singer target base instance owning the sink.
                 stream_name: Name of the Singer stream the sink receives.
                 schema: Normalized Singer schema for the stream.
+                key_properties: Singer key properties of the stream.
 
             Returns:
                 The resulting ``FlextTargetOracleWmsSinger.Sink``.
@@ -55,7 +54,7 @@ class FlextTargetOracleWmsSinger:
                 target=target,
                 stream_name=stream_name,
                 schema=schema,
-                key_properties=[],
+                key_properties=key_properties,
             )
             service_sink._runtime_target = runtime_target
             return service_sink

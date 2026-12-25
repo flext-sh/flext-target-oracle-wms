@@ -1,8 +1,4 @@
-"""Tests for FlextTargetOracleWmsCli and main().
-
-Behavior-only: exercises the public CLI surface (``execute`` / ``main``) through
-its dependency-injection seams (``message_lines`` / ``argv``). No mocking, no
-patching, no private-method probing — real functionality on public interfaces.
+"""target-oracle-wms through its console entry point.
 
 Copyright (c) 2025 FLEXT Team. All rights reserved.
 SPDX-License-Identifier: MIT
@@ -10,74 +6,65 @@ SPDX-License-Identifier: MIT
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
-import flext_infra
+from flext_infra import FlextInfraTestRunner
+from flext_tests import FlextTestsSingerTargetContract
 
-from flext_target_oracle_wms import __version__
-from tests import FlextTargetOracleWmsCli, c, main, tm, u
+from tests import main, tm, u
 
 if TYPE_CHECKING:
     from pathlib import Path
 
+    from tests import t
 
-class TestsFlextTargetOracleWmsOracleWmsCli:
-    """Behavior contract for the target-oracle-wms CLI public surface."""
 
-    @staticmethod
-    def test_default_attributes() -> None:
-        """Test default attributes."""
-        cli = FlextTargetOracleWmsCli()
-        tm.that(cli.name, eq="target-oracle-wms")
-        tm.that(cli.description, eq="Oracle WMS Singer Target")
-        tm.that(cli.version, eq=__version__)
+class TestsFlextTargetOracleWmsOracleWmsCli(FlextTestsSingerTargetContract):
+    """This target has no store, so a record fails its command with no position."""
 
     @staticmethod
-    def test_execute_with_config_file(tmp_path: Path) -> None:
-        """Test execute with config file."""
-        cli = FlextTargetOracleWmsCli()
-        config_path = u.Tests.write_config_file(u.Tests.valid_config_json(), tmp_path)
-        result = cli.execute(message_lines=[], settings=config_path)
-        tm.ok(result)
+    @override
+    def main(args: t.StrSequence) -> int:
+        return main(args)
 
     @staticmethod
-    def test_execute_without_config_uses_defaults() -> None:
-        """Test execute without config uses defaults."""
-        cli = FlextTargetOracleWmsCli()
-        result = cli.execute(message_lines=[])
-        tm.ok(result)
+    @override
+    def arguments(directory: Path) -> t.StrSequence:
+        return [
+            "--config",
+            u.Tests.write_config_file(u.Tests.valid_config_json(), directory),
+        ]
 
     @staticmethod
-    def test_execute_with_nonexistent_config_fails() -> None:
-        """Test execute with nonexistent config fails."""
-        cli = FlextTargetOracleWmsCli()
-        with flext_infra.FlextInfraTestRunner.nodes.raises(FileNotFoundError):
-            cli.execute(message_lines=[], settings="/nonexistent/settings.json")
+    @override
+    def stored(directory: Path) -> int:
+        _ = directory
+        return 0
 
     @staticmethod
-    def test_execute_with_non_object_config_fails(tmp_path: Path) -> None:
-        """Test execute with non object config fails."""
-        cli = FlextTargetOracleWmsCli()
-        bad_path = u.Tests.write_config_file("[1, 2, 3]", tmp_path)
-        with flext_infra.FlextInfraTestRunner.nodes.raises(c.ValidationError):
-            cli.execute(message_lines=[], settings=bad_path)
+    def test_a_stream_without_records_succeeds(tmp_path: Path) -> None:
+        """The schema is accepted and the position returned; nothing was lost."""
+        output = u.Tests.cli_in_process(
+            main,
+            TestsFlextTargetOracleWmsOracleWmsCli.arguments(tmp_path),
+            stdin="\n".join((
+                u.Tests.schema_msg("orders").model_dump_json(by_alias=True),
+                '{"type":"STATE","value":{"n":1}}',
+            )),
+        )
+        tm.that(output.exit_code, eq=0)
+        tm.that(output.stdout, eq='{"n":1}\n')
 
     @staticmethod
-    def test_main_no_args_succeeds() -> None:
-        """Test main no args succeeds."""
-        main(argv=["target-oracle-wms"], message_lines=[])
-
-    @staticmethod
-    def test_main_with_config_arg(tmp_path: Path) -> None:
-        """Test main with config arg."""
-        config_path = u.Tests.write_config_file(u.Tests.valid_config_json(), tmp_path)
-        main(argv=["target-oracle-wms", "--config", config_path], message_lines=[])
-
-    @staticmethod
-    def test_main_with_bad_config_raises() -> None:
-        """Test main with bad config raises."""
-        with flext_infra.FlextInfraTestRunner.nodes.raises(FileNotFoundError):
-            main(
-                argv=["target-oracle-wms", "--config", "/bad/path.json"],
-                message_lines=[],
-            )
+    @FlextInfraTestRunner.nodes.mark.parametrize("content", [None, "[1, 2, 3]"])
+    def test_an_unusable_configuration_fails(
+        tmp_path: Path, content: str | None
+    ) -> None:
+        """A missing file and a file that is not an object fail the command."""
+        path = (
+            str(tmp_path / "missing.json")
+            if content is None
+            else u.Tests.write_config_file(content, tmp_path)
+        )
+        output = u.Tests.cli_in_process(main, ["--config", path], stdin="")
+        tm.that(output.exit_code, eq=1)

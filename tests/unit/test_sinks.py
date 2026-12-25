@@ -39,13 +39,3 @@ class TestsFlextTargetOracleWmsSinks:
         tm.ok(table_result)
         tm.that(table_result.value, none=False)
         tm.that(table_result.value, eq="ORDERS")
-
-    @staticmethod
-    def test_record_keys_uppercased() -> None:
-        """Test record keys uppercased."""
-        target = u.TargetOracleWms.Target(u.Tests.valid_config())
-        schema = u.Tests.schema_msg("s")
-        target.handle_schema_message(schema)
-        record = u.Tests.record_msg("s", {"name": "test"})
-        result = target.handle_record_message(record)
-        tm.ok(result)

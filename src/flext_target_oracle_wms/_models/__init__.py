@@ -18,21 +18,17 @@ if TYPE_CHECKING:
     from flext_target_oracle_wms._models.target import FlextTargetOracleWmsModelsTarget
 
 
-__all__: tuple[str, ...] = (
+_LAZY_IMPORTS: dict[str, str | tuple[str, str]] = {
+    "FlextTargetOracleWmsModelsAuth": ".auth",
+    "FlextTargetOracleWmsModelsConfig": ".config",
+    "FlextTargetOracleWmsModelsSinger": ".singer",
+    "FlextTargetOracleWmsModelsTarget": ".target",
+}
+__all__ = (
     "FlextTargetOracleWmsModelsAuth",
     "FlextTargetOracleWmsModelsConfig",
     "FlextTargetOracleWmsModelsSinger",
     "FlextTargetOracleWmsModelsTarget",
 )
 
-install_lazy_exports(
-    __name__,
-    globals(),
-    {
-        "FlextTargetOracleWmsModelsAuth": ".auth",
-        "FlextTargetOracleWmsModelsConfig": ".config",
-        "FlextTargetOracleWmsModelsSinger": ".singer",
-        "FlextTargetOracleWmsModelsTarget": ".target",
-    },
-    public_exports=__all__,
-)
+install_lazy_exports(__name__, globals(), _LAZY_IMPORTS)

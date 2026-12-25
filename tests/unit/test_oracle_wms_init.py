@@ -8,6 +8,7 @@ SPDX-License-Identifier: MIT
 from __future__ import annotations
 
 import flext_target_oracle_wms
+from flext_target_oracle_wms import __version__
 from tests import c, tm, u
 
 
@@ -17,13 +18,13 @@ class TestsFlextTargetOracleWmsOracleWmsInit:
     @staticmethod
     def test_version_import_success() -> None:
         """Test successful version import from importlib.metadata."""
-        tm.that(flext_target_oracle_wms.__version__, is_=str)
-        tm.that(flext_target_oracle_wms.__version__, truth=True)
+        tm.that(__version__, is_=str)
+        tm.that(__version__, truth=True)
 
     @staticmethod
     def test_version_is_valid_semver() -> None:
         """Version string is a non-empty dotted semver."""
-        version = flext_target_oracle_wms.__version__
+        version = __version__
         tm.that(version, is_=str)
         tm.that(version, truth=True)
         tm.that(version.count("."), gte=c.Tests.MIN_SEMVER_SEPARATOR_COUNT)

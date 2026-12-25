@@ -10,8 +10,7 @@ from pathlib import Path
 
 from flext_meltano import u
 
-import flext_target_oracle_wms
-from flext_target_oracle_wms import c, m, p, t
+from flext_target_oracle_wms import FlextTargetOracleWmsSinger, c, m, p, t
 from flext_target_oracle_wms._utilities import FlextTargetOracleWmsUtilitiesClient
 
 
@@ -24,6 +23,7 @@ class FlextTargetOracleWmsServiceRuntime:
         *,
         stream_name: str,
         schema: t.JsonMapping,
+        key_properties: t.StrSequence,
         target_config: t.JsonMapping,
     ) -> p.Meltano.SingerDrainSink:
         """Create the service-level Singer sink adapter.
@@ -31,6 +31,7 @@ class FlextTargetOracleWmsServiceRuntime:
         Args:
             stream_name: Name of the Singer stream the sink receives.
             schema: Singer schema describing the stream's record structure.
+            key_properties: Singer key properties of the stream.
             target_config: Scalar target configuration applied to the runtime.
 
         Returns:
@@ -49,20 +50,21 @@ class FlextTargetOracleWmsServiceRuntime:
             "type": "SCHEMA",
             c.ProcessingMode.STREAM: stream_name,
             "schema": normalized_schema,
-            "key_properties": [],
+            "key_properties": key_properties,
         })
         schema_result = runtime_target.handle_schema_message(schema_message)
         if schema_result.failure:
             msg = schema_result.error or "Oracle WMS runtime rejected the schema"
             raise RuntimeError(msg)
-        return flext_target_oracle_wms.FlextTargetOracleWmsSinger.Sink.create(
+        return FlextTargetOracleWmsSinger.Sink.create(
             runtime_target=runtime_target,
-            target=flext_target_oracle_wms.FlextTargetOracleWmsSinger.SingerTarget(
+            target=FlextTargetOracleWmsSinger.SingerTarget(
                 config=u.json_dict_adapter().validate_python(normalized_target_config),
                 validate_config=False,
             ),
             stream_name=stream_name,
             schema=normalized_schema,
+            key_properties=key_properties,
         )
 
     @staticmethod
