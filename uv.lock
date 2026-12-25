@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = "==3.13.*"
 resolution-markers = [
     "sys_platform == 'linux'",
@@ -479,7 +479,7 @@ dependencies = [
 [[package]]
 name = "flext-cli"
 version = "0.12.1"
-source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#2d22eb94798467731590b60944a63fe59e9c85e0" }
+source = { git = "https://github.com/flext-sh/flext-cli.git?rev=0.12.0-dev#e6d32886fc9d584c1bfb7981360af0a09ca88ef8" }
 dependencies = [
     { name = "click" },
     { name = "defusedxml" },
@@ -502,7 +502,7 @@ dependencies = [
 [[package]]
 name = "flext-core"
 version = "0.12.13"
-source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#165469f2a947973f3cd97f4dd0114339e4e2775d" }
+source = { git = "https://github.com/flext-sh/flext-core.git?rev=0.12.0-dev#13688781ab9ade23fd7cd92bf9eaafcbcfb693de" }
 dependencies = [
     { name = "annotated-types" },
     { name = "packaging" },
@@ -517,7 +517,7 @@ dependencies = [
 [[package]]
 name = "flext-infra"
 version = "0.12.21"
-source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#3b3191534c48c079d912635c30330a2359894ac0" }
+source = { git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev#f8ade5ea206345c465c3da7dbc6184cea1cdeab9" }
 dependencies = [
     { name = "defusedxml" },
     { name = "flext-cli" },
@@ -541,7 +541,7 @@ dependencies = [
 [[package]]
 name = "flext-meltano"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#302d46603cfdc58264691a792e806fdfc3f08f40" }
+source = { git = "https://github.com/flext-sh/flext-meltano.git?rev=0.12.0-dev#7924ed2ba9f94cdf2c7ec05d32a4aa510bcab768" }
 dependencies = [
     { name = "flext-cli" },
     { name = "flext-core" },
@@ -580,6 +580,7 @@ dev = [
     { name = "flext-infra" },
     { name = "flext-tests" },
     { name = "hypothesis" },
+    { name = "mdx-truly-sane-lists" },
     { name = "mkdocs-autorefs" },
     { name = "mkdocs-exclude" },
     { name = "mkdocs-git-revision-date-localized-plugin" },
@@ -652,6 +653,7 @@ dev = [
     { name = "flext-infra", git = "https://github.com/flext-sh/flext-infra.git?rev=0.12.0-dev" },
     { name = "flext-tests", git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev" },
     { name = "hypothesis" },
+    { name = "mdx-truly-sane-lists", specifier = ">=1.3" },
     { name = "mkdocs-autorefs" },
     { name = "mkdocs-exclude", specifier = ">=1.0.2" },
     { name = "mkdocs-git-revision-date-localized-plugin", specifier = ">=1.5.4" },
@@ -709,7 +711,7 @@ dev = [
 [[package]]
 name = "flext-tests"
 version = "0.12.0"
-source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#57cbd034795f826ee06007a18f4f47b213824be7" }
+source = { git = "https://github.com/flext-sh/flext-tests.git?rev=0.12.0-dev#1477f02a8f0126ca6d2986ae0a963b4f1c70819a" }
 dependencies = [
     { name = "docker" },
     { name = "flext-cli" },
@@ -1107,6 +1109,18 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/d6/54/cfe61301667036ec958cb99bd3efefba235e65cdeb9c84d24a8293ba1d90/mdurl-0.1.2.tar.gz", hash = "sha256:bb413d29f5eea38f31dd4754dd7377d4465116fb207585f97bf925588687c1ba", size = 8729, upload-time = "2022-08-14T12:40:10.846Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/b3/38/89ba8ad64ae25be8de66a6d463314cf1eb366222074cfda9ee839c56a4b4/mdurl-0.1.2-py3-none-any.whl", hash = "sha256:84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8", size = 9979, upload-time = "2022-08-14T12:40:09.779Z" },
+]
+
+[[package]]
+name = "mdx-truly-sane-lists"
+version = "1.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "markdown" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e6/27/16456314311abac2cedef4527679924e80ac4de19dd926699c1b261e0b9b/mdx_truly_sane_lists-1.3.tar.gz", hash = "sha256:b661022df7520a1e113af7c355c62216b384c867e4f59fb8ee7ad511e6e77f45", size = 5359, upload-time = "2022-07-19T13:42:45.153Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/3a/9e/dcd1027f7fd193aed152e01c6651a197c36b858f2cd1425ad04cb31a34fc/mdx_truly_sane_lists-1.3-py3-none-any.whl", hash = "sha256:b9546a4c40ff8f1ab692f77cee4b6bfe8ddf9cccf23f0a24e71f3716fe290a37", size = 6071, upload-time = "2022-07-19T13:42:43.375Z" },
 ]
 
 [[package]]
@@ -1977,7 +1991,7 @@ wheels = [
 [[package]]
 name = "rope"
 version = "1.15.2+dc.14"
-source = { git = "https://github.com/marlon-costa-dc/rope.git?rev=dc-use#064cc93eff90c435535a742e4306fb89361071a3" }
+source = { git = "https://github.com/marlon-costa-dc/rope.git?rev=dc-use#8d7304630b71cf35a045a64be0b11ead6170acbb" }
 dependencies = [
     { name = "pytoolconfig", extra = ["global"] },
 ]
@@ -2193,7 +2207,7 @@ name = "sqlalchemy"
 version = "2.0.59"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'aarch64' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64'" },
+    { name = "greenlet", marker = "platform_machine == 'AMD64' or platform_machine == 'WIN32' or platform_machine == 'amd64' or platform_machine == 'ppc64le' or platform_machine == 'win32' or platform_machine == 'x86_64' or (platform_machine == 'aarch64' and sys_platform == 'linux')" },
     { name = "typing-extensions" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d0/2e/03aca3be055ef5c6db0eb744afb3f232bab5fda3f831b19d8158d550b047/sqlalchemy-2.0.59.tar.gz", hash = "sha256:9dd42e979a9ca2a71cf827b9bda61a8322ab4e3be28ec68a6166a9c839064784", size = 10047770, upload-time = "2026-12-04T21:37:32.336Z" }
