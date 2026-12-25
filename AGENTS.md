@@ -39,8 +39,8 @@ src/flext_target_oracle_wms/
 ## Conventions (specific to this package)
 
 - **This target has no store yet.** It transforms each record and then refuses it, so the
-  command exits 1 and returns no position (ADR-006). It succeeds only on a stream without
-  records. Add the store in `_utilities/client.py` when a consumer exists.
+  command exits 1 and returns no position (ADR-006). It succeeds only on a stream
+  without records. Add the store in `_utilities/client.py` when a consumer exists.
 - **One canonical service path** through `api.py` + `service_runtime.py` — no parallel
   `simple_api` branch. WMS config uses namespaced settings.
 - Config/settings canonical pattern: ADR-005 (SSOT) and ADR-024 (DI config contract).
